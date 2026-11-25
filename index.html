@@ -185,7 +185,7 @@ select.ctl { appearance: none; -webkit-appearance: none; padding-right: 36px; cu
     <div id="roadmapExport" class="roadmap-area">
     <header class="top">
       <div>
-        <span class="label">Roadmap · October 2026 – Q2 2027<span id="updatedWrap" hidden> · <strong class="updated" id="updated"></strong></span></span>
+        <span class="label">Roadmap · November 2026 – Q2 2027<span id="updatedWrap" hidden> · <strong class="updated" id="updated"></strong></span></span>
         <h1>Cogniss</h1>
         <p class="sub">What we're building now, what's planned next, and what we're exploring.</p>
       </div>
@@ -254,7 +254,7 @@ const PASSWORD_HASH = "a6ca41a0f514620efce96a5a629e15f6243dab225e0e2db66cd6eb54d
 /* Roadmap content */
 /* Columns appear in this order. `now: true` adds the "Now" tag. */
 const QUARTERS = [
-  { id: "month", name: "This month", range: "October", now: true },
+  { id: "month", name: "This month", range: "November", now: true },
   { id: "q4-26", name: "Q4 2026", range: "Oct – Dec" },
   { id: "q1-27", name: "Q1 2027", range: "Jan – Mar" },
   { id: "q2-27", name: "Q2 2027", range: "Apr – Jun" },
@@ -272,7 +272,6 @@ const CARD_ORDER = ["progress", "planned", "exploring", "shipped"];
 const ITEMS = [
   { id: "node-configs", q: "month", status: "progress", title: "Node configs", desc: "Saved per-step agent settings that SuperAdmin builds, Admin assigns to users, and users pick by name in chat." },
   { id: "reports-final", q: "month", status: "progress", title: "Reports finalization", desc: "FE and BE finalization" },
-  { id: "chat-excel", q: "month", status: "shipped", title: "Chat results Excel export", desc: "Export of chat results to XLS when the answer contains a table. Shipped in early October." },
 
   { id: "ai-workflows", q: "q4-26", status: "progress", title: "AI workflows v1", desc: "FE and BE finalization" },
   { id: "deep-search", q: "q4-26", status: "progress", title: "Deep knowledge Database search", desc: "Enhanced functionality in Chat" },
