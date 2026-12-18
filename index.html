@@ -185,7 +185,7 @@ select.ctl { appearance: none; -webkit-appearance: none; padding-right: 36px; cu
     <div id="roadmapExport" class="roadmap-area">
     <header class="top">
       <div>
-        <span class="label">Roadmap · November 2026 – Q2 2027<span id="updatedWrap" hidden> · <strong class="updated" id="updated"></strong></span></span>
+        <span class="label">Roadmap · 2026 – 2027<span id="updatedWrap" hidden> · <strong class="updated" id="updated"></strong></span></span>
         <h1>Cogniss</h1>
         <p class="sub">What we're building now, what's planned next, and what we're exploring.</p>
       </div>
@@ -254,10 +254,10 @@ const PASSWORD_HASH = "a6ca41a0f514620efce96a5a629e15f6243dab225e0e2db66cd6eb54d
 /* Roadmap content */
 /* Columns appear in this order. `now: true` adds the "Now" tag. */
 const QUARTERS = [
-  { id: "month", name: "This month", range: "November", now: true },
-  { id: "q4-26", name: "Q4 2026", range: "Oct – Dec" },
+  { id: "month", name: "2026", range: "Earlier in 2026" },
+  { id: "q4-26", name: "Q4 2026", range: "Oct – Dec", now: true },
   { id: "q1-27", name: "Q1 2027", range: "Jan – Mar" },
-  { id: "q2-27", name: "Q2 2027", range: "Apr – Jun" },
+  { id: "q2-27", name: "Future", range: "Later" },
 ];
 /* The filter lists statuses in this order (only the ones in use). */
 const STATUSES = {
@@ -270,33 +270,41 @@ const STATUSES = {
 const CARD_ORDER = ["progress", "planned", "exploring", "shipped"];
 /* Optional fields: `area` (small tag on the card), `pct` (progress bar for in-progress items). */
 const ITEMS = [
-  { id: "node-configs", q: "month", status: "progress", title: "Node configs", desc: "Saved per-step agent settings that SuperAdmin builds, Admin assigns to users, and users pick by name in chat." },
-  { id: "reports-final", q: "month", status: "progress", title: "Reports finalization", desc: "FE and BE finalization" },
+  { id: "node-configs", q: "month", status: "shipped", title: "Node configs", desc: "Saved per-step agent settings that SuperAdmin builds, Admin assigns to users, and users pick by name in chat." },
+  { id: "reports-final", q: "month", status: "shipped", title: "Reports finalization", desc: "FE and BE finalization" },
 
-  { id: "ai-workflows", q: "q4-26", status: "progress", title: "AI workflows v1", desc: "FE and BE finalization" },
-  { id: "deep-search", q: "q4-26", status: "progress", title: "Deep knowledge Database search", desc: "Enhanced functionality in Chat" },
-  { id: "full-text-analysis", q: "q4-26", status: "progress", title: "Full text analysis toggle", desc: "Option in Chat to analyse whole documents, not just retrieved excerpts" },
-  { id: "knowledge-db-v2", q: "q4-26", status: "progress", title: "Knowledge Database v2", desc: "New data lake with modern and traditional view" },
-  { id: "connectors", q: "q4-26", status: "planned", title: "Connectors expansion", desc: "SharePoint, Google Drive" },
-  { id: "legal-connectors", q: "q4-26", status: "planned", area: "Connectors", title: "Legal sources connectors", desc: "Normattiva for Italian law and EUR-Lex for EU law (Veynor)" },
-  { id: "superadmin-view", q: "q4-26", status: "planned", title: "SuperAdmin view v1", desc: "Implementation of the SuperAdmin dashboard" },
-  { id: "admin-dashboards", q: "q4-26", status: "exploring", title: "Admin Dashboards option", desc: "Option for Admins to edit the Dashboards" },
+  { id: "ai-workflows", q: "q4-26", status: "shipped", title: "AI workflows v1", desc: "FE and BE finalization" },
+  { id: "deep-search", q: "q4-26", status: "shipped", title: "Deep knowledge Database search", desc: "Enhanced functionality in Chat" },
+  { id: "full-text-analysis", q: "q4-26", status: "shipped", title: "Full text analysis toggle", desc: "Option in Chat to analyse whole documents, not just retrieved excerpts" },
+  { id: "knowledge-db-v2", q: "q4-26", status: "shipped", title: "Knowledge Database v2", desc: "New data lake with modern and traditional view" },
+  { id: "superadmin-view", q: "q4-26", status: "shipped", title: "SuperAdmin view v1", desc: "Implementation of the SuperAdmin dashboard" },
+  { id: "admin-dashboards", q: "q4-26", status: "shipped", title: "Admin Dashboards option", desc: "Option for Admins to edit the Dashboards" },
+  { id: "dash-widgets", q: "q4-26", status: "shipped", title: "Dashboard builder widgets expansion", desc: "New widget types (video, video embed, image, plain text)" },
+  { id: "analytics-tab", q: "q4-26", status: "shipped", title: "Analytics tab", desc: "Usage and cost analytics in the app" },
 
-  { id: "asset-mgmt", q: "q1-27", status: "planned", title: "Asset management v1", desc: "New module in the app" },
+  { id: "asset-mgmt", q: "q1-27", status: "planned", title: "Asset management v3", desc: "New module in the app" },
   { id: "alerts", q: "q1-27", status: "planned", title: "Alerts", desc: "New module in the app" },
-  { id: "ai-workflows-v2", q: "q1-27", status: "planned", title: "AI workflows v2", desc: "New connectors in workflows and new dashboard widgets" },
-  { id: "superadmin-view-v2", q: "q1-27", status: "planned", title: "SuperAdmin view v2", desc: "Next iteration of the SuperAdmin dashboard" },
-  { id: "connectors-phase-2", q: "q1-27", status: "planned", area: "Connectors", title: "Connectors phase 2", desc: "Email (TBD), Stripe, Salesforce, Microsoft 365, SAP, Slack, DocuSign, arXiv, Tavily, Linear" },
-  { id: "dash-widgets", q: "q1-27", status: "planned", title: "Dashboard builder widgets expansion", desc: "New widget types (video, video embed, image, plain text)" },
-  { id: "graphs-ontology", q: "q1-27", status: "planned", title: "Graphs and Ontology v2", desc: "Upgrade of the live v1: finalizing the full functionality + enhancements" },
+  { id: "ai-workflows-v2", q: "q1-27", status: "planned", title: "AI workflows v3", desc: "New connectors in workflows and new dashboard widgets" },
+  { id: "superadmin-view-v2", q: "q1-27", status: "progress", title: "SuperAdmin view v3", desc: "Next iteration of the SuperAdmin dashboard" },
+  { id: "connectors-phase-2", q: "q1-27", status: "planned", area: "Connectors", title: "Connectors v3", desc: "Email (TBD), Stripe, Salesforce, Microsoft 365, SAP, Slack, DocuSign, arXiv, Tavily, Linear" },
+  { id: "connectors", q: "q1-27", status: "planned", title: "Connectors expansion", desc: "SharePoint, Google Drive" },
+  { id: "legal-connectors", q: "q1-27", status: "planned", area: "Connectors", title: "Legal sources connectors", desc: "Normattiva for Italian law and EUR-Lex for EU law (Veynor)" },
+  { id: "graphs-ontology", q: "q1-27", status: "planned", title: "Graphs and Ontology v3", desc: "Upgrade of the live v1: finalizing the full functionality + enhancements" },
   { id: "workflow-widgets", q: "q1-27", status: "planned", title: "Widgets updated by workflows", desc: "Dashboard widgets refreshed automatically from workflow outputs" },
   { id: "file-from-reference", q: "q1-27", status: "planned", title: "File generation from a reference file", desc: "Generate new files that follow the structure of an uploaded reference. The focus is on how Chat takes in the reference file, not on the frontend." },
   { id: "chat-sources", q: "q1-27", status: "planned", title: "Chat sources", desc: "Choose which sources Chat answers from, with a citation preview that shows exactly where in the document a quote comes from" },
-  { id: "external-sources", q: "q1-27", status: "planned", title: "External sources", desc: "Connect external systems and databases as tenant data sources" },
+  { id: "external-sources", q: "q1-27", status: "progress", title: "External sources", desc: "Connect external systems and databases as tenant data sources" },
   { id: "workflow-refine-ai", q: "q1-27", status: "planned", title: "Workflow builder: Refine with AI", desc: "Build and improve workflows with an AI assistant" },
-  { id: "chat-widgets", q: "q1-27", status: "planned", title: "Widgets in Chat", desc: "Charts and widgets shown directly in Chat answers" },
+  { id: "chat-widgets", q: "q1-27", status: "planned", title: "Widgets / Workflows in Chat", desc: "Charts and widgets shown directly in Chat answers" },
   { id: "e-sign", q: "q1-27", status: "planned", title: "E-sign", desc: "Electronic signature for reports, built into the report flow" },
-  { id: "analytics-tab", q: "q1-27", status: "planned", title: "Analytics tab", desc: "Usage and cost analytics in the app" },
+  { id: "prompt-templates-v3", q: "q1-27", status: "planned", title: "Prompt templates v3", desc: "Create, share and reuse prompts in Chat, with saved files, settings and editable styles" },
+  { id: "user-persona", q: "q1-27", status: "planned", title: "User persona", desc: "Agents take each user's persona, built from their chat history, into account" },
+  { id: "viewer-role", q: "q1-27", status: "planned", title: "Viewer role", desc: "A view-only role for external users: Dashboards, Workflows, Reports and Presentations" },
+  { id: "kdb-sharing", q: "q1-27", status: "planned", title: "Knowledge DB sharing", desc: "Share Knowledge Base folders and files, including with external viewers" },
+  { id: "notifications-v3", q: "q1-27", status: "planned", title: "Notifications v3", desc: "Notifications with more detail about activity in the app" },
+  { id: "presentation", q: "q1-27", status: "planned", title: "Presentation", desc: "Chat creates and edits PowerPoint presentations, next to Reports" },
+  { id: "hitl", q: "q1-27", status: "planned", title: "Human in the loop", desc: "Chat asks clarifying questions before it creates something" },
+  { id: "chat-improvements", q: "q1-27", status: "planned", title: "Chat improvements", desc: "Further Chat work, starting with a knowledge map for questions about a file" },
 
   { id: "asset-mgmt-v2", q: "q2-27", status: "planned", title: "Asset management v2", desc: "Next iteration of the Asset management module" },
   { id: "sheets", q: "q2-27", status: "exploring", title: "Cogniss Sheets", desc: "New module in the app" },
